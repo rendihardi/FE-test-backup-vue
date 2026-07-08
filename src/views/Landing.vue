@@ -84,10 +84,10 @@ const features = [
           <!-- Left: Text Content -->
           <div class="space-y-7 text-left">
             <!-- Eyebrow badge -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-xs font-semibold">
+            <!-- <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-xs font-semibold">
               <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
               <span>Inventory Management System</span>
-            </div>
+            </div> -->
 
             <!-- Headline -->
             <h1 class="text-4xl sm:text-5xl font-black tracking-tight leading-tight text-slate-900">

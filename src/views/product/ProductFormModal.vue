@@ -134,6 +134,24 @@ const removeAttribute = (idx) => {
 
 const handleSubmit = async () => {
   errors.value = {}
+
+  // Client-side validations
+  if (!props.editingProduct) {
+    const stockVal = parseInt(form.value.current_stock)
+    if (isNaN(stockVal) || stockVal < 0) {
+      errors.value.current_stock = ['Initial stock level cannot be negative']
+    }
+  }
+
+  const priceVal = parseFloat(form.value.price)
+  if (isNaN(priceVal) || priceVal < 0) {
+    errors.value.price = ['Price cannot be negative']
+  }
+
+  if (Object.keys(errors.value).length > 0) {
+    return
+  }
+
   isSubmitting.value = true
 
   const formData = new FormData()
@@ -228,6 +246,7 @@ const handleSubmit = async () => {
             type="number"
             v-model="form.price"
             required
+            min="0"
             placeholder="e.g. 15000000"
             autocomplete="off"
             :error="errors.price ? errors.price[0] : ''"
@@ -241,6 +260,7 @@ const handleSubmit = async () => {
           label="Initial Stock Level"
           type="number"
           v-model="form.current_stock"
+          min="0"
           placeholder="0"
           autocomplete="off"
           :error="errors.current_stock ? errors.current_stock[0] : ''"

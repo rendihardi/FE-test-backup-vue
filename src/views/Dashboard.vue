@@ -516,9 +516,9 @@ onMounted(() => {
                     'w-9 h-9 rounded-lg flex items-center justify-center font-bold text-xs shrink-0',
                     tx.type === 'IN' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : '',
                     tx.type === 'OUT' ? 'bg-rose-50 text-rose-600 border border-rose-100' : '',
-                    tx.type === 'ADJUSTMTENT' ? 'bg-amber-50 text-amber-600 border border-amber-100' : ''
+                    tx.type === 'ADJUSTMENT' ? 'bg-amber-50 text-amber-600 border border-amber-100' : ''
                   ]">
-                    {{ tx.type === 'ADJUSTMTENT' ? 'ADJ' : tx.type }}
+                    {{ tx.type === 'ADJUSTMENT' ? 'ADJ' : tx.type }}
                   </div>
                   <div class="min-w-0">
                     <p class="text-xs font-bold text-slate-800 truncate">{{ tx.product_name }}</p>
@@ -530,7 +530,7 @@ onMounted(() => {
                     'text-sm font-black',
                     tx.type === 'IN' ? 'text-emerald-600' : '',
                     tx.type === 'OUT' ? 'text-rose-600' : '',
-                    tx.type === 'ADJUSTMTENT' ? 'text-amber-600' : ''
+                    tx.type === 'ADJUSTMENT' ? 'text-amber-600' : ''
                   ]">
                     {{ tx.type === 'IN' ? '+' : tx.type === 'OUT' ? '-' : '' }}{{ tx.qty }}
                   </p>

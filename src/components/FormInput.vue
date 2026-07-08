@@ -43,6 +43,10 @@ defineProps({
   autocomplete: {
     type: String,
     default: undefined
+  },
+  min: {
+    type: [Number, String],
+    default: undefined
   }
 })
 
@@ -82,6 +86,7 @@ defineEmits(['update:modelValue'])
       :required="required"
       :disabled="disabled"
       :autocomplete="autocomplete"
+      :min="min"
       :class="[
         'block w-full px-3 py-2 border rounded-xl text-slate-800 text-xs focus:outline-none transition-all',
         error 

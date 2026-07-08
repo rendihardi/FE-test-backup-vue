@@ -64,11 +64,42 @@ export const useTransactionsStore = () => {
     }
   }
 
+  const fetchMovementsPaginated = async (params) => {
+    isLoading.value = true
+    try {
+      const res = await api.get('/stock-movements/paginated', { params })
+      if (res.data.success) {
+        transactions.value = res.data.data.data
+        meta.value = res.data.data.meta
+        return res.data
+      }
+    } catch (err) {
+      console.error('Failed fetching paginated movements:', err)
+      throw err
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  const createTransaction = async (formData) => {
+    try {
+      const res = await api.post('/stock-transactions', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      })
+      return res.data
+    } catch (err) {
+      console.error('Failed creating general transaction:', err)
+      throw err
+    }
+  }
+
   return {
     transactions,
     meta,
     isLoading,
     fetchPaginated,
+    fetchMovementsPaginated,
+    createTransaction,
     stockIn,
     stockOut,
     adjustStock

@@ -34,6 +34,7 @@ export const useExcelStore = () => {
       if (module === 'stockout') endpoint = '/excel/export/stock-out'
       if (module === 'adjustment') endpoint = '/excel/export/adjustments'
       if (module === 'stocktransactions') endpoint = '/excel/export/stock-transactions'
+      if (module === 'stockmovements') endpoint = '/excel/export/stock-movements'
 
       const res = await api.post(endpoint, payload)
       return res.data
